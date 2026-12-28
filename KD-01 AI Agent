@@ -1,0 +1,51 @@
+
+import time
+import random
+from dataclasses import dataclass
+
+@dataclass
+class KD01:
+    name: str = "KD-01"
+    position: float = 20.0
+    velocity: float = 0.0
+    state: str = "STANDING"
+
+    def display(self, message):
+        print(f"[{self.name}] {message}")
+
+    def move(self, speed):
+        self.velocity = speed
+        self.position = max(0, self.position - speed)
+
+    def simulate(self):
+        self.display("SYSTEM INITIALIZED")
+        self.display("ENTITY DETECTED")
+
+        sequence = [
+            ("STANDING", 0, "The figure is staring."),
+            ("APPROACHING", 3, "Sudden movement detected."),
+            ("STOPPED", 0, "The figure has stopped."),
+            ("APPROACHING", 2, "Movement resumed."),
+            ("FALSE_STILLNESS", 0, "Motion appears suspended."),
+            ("FINAL_APPROACH", 5, "Unexpected motion detected."),
+            ("SIMULATION_END", 0, "Simulation completed.")
+        ]
+
+        for state, speed, message in sequence:
+            self.state = state
+            self.move(speed)
+
+            print("\n---------------------------")
+            self.display(f"STATE: {state}")
+            self.display(message)
+            self.display(f"Velocity: {self.velocity}")
+            self.display(f"Distance: {self.position:.1f}")
+            
+            time.sleep(1)
+
+        self.display("KD-01 SHUTDOWN")
+
+
+if __name__ == "__main__":
+    agent = KD01()
+    agent.simulate()
